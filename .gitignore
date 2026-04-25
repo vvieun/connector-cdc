@@ -1,0 +1,13 @@
+custom/target/
+custom/logs/
+custom/output/
+custom/offset.dat
+custom/dependency-reduced-pom.xml
+connector-plugins/*.jar
+connector-plugins/offset.dat
+*.log
+*.dat
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

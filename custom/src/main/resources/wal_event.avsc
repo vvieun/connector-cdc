@@ -1,0 +1,10 @@
+{
+    "type": "record",
+    "name": "WalEvent",
+    "namespace": "com.my_connector",
+    "fields": [
+        {"name": "op", "type": "string"},
+        {"name": "table", "type": "string"},
+        {"name": "data", "type": {"type": "map", "values": "string"}}
+    ]
+}
