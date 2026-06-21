@@ -1,44 +1,44 @@
+[English](README.md) · [Русский](README.ru.md)
+
 # connector-cdc
 
-учебный проект с 3 реализациями коннектора для kafka connect, который:
-- читает изменения из postgres;
-- отправляет события в kafka;
-- может писать результат в файл.
+a learning project with 3 connector builds for kafka connect that:
+- read changes from postgres;
+- send events to kafka;
+- can save the result to a file.
 
-## структура
+## structure
 
-- `custom` — java-код коннектора;
-- `connector-plugins` — конфиги для kafka connect;
-- `docker-compose.yaml` — локальный стенд с postgres, kafka, schema registry и connect.
+- `custom` — the connector's java code;
+- `connector-plugins` — configs for kafka connect;
+- `docker-compose.yaml` — a local setup with postgres, kafka, schema registry, and connect.
 
-## 3 реализации
+## 3 implementations
 
-1. полностью своя с поллом
-   - приложение раз в несколько секунд читает новые строки из таблицы по id
-   - после отправки в kafka сохраняет offset в файл
+1. fully custom with polling
+   - every few seconds the app reads new rows from the table by id
+   - after sending to kafka it saves the offset to a file
 
-2. полностью своя потоковая
-   - приложение читает wal postgres через logical replication
-   - события уходят в kafka почти сразу, без периодического полла
-   - режим для стримингового cdc без kafka connect api
+2. fully custom streaming
+   - the app reads the postgres wal with logical replication
+   - events go to kafka almost right away, with no polling
+   - a mode for streaming cdc without the kafka connect api
 
-3. потоковая через api kafka connect
-   - используется `sourceconnector` и `sourcetask` из kafka connect api
-   - внутри тоже читается wal, но запуск и lifecycle управляет kafka connect
-   - необходим, когда нужен полноценный connect-плагин
+3. streaming with the kafka connect api
+   - uses `sourceconnector` and `sourcetask` from the kafka connect api
+   - the wal is read inside here too, but kafka connect handles startup and lifecycle
+   - needed when you want a full kafka connect plugin
 
-## зависимости
+## dependencies
 
-- docker и docker compose
+- docker and docker compose
 - java 17
 - maven
 
-## старт
+## start
 
 1. `docker compose up -d`
 2. `cd custom && mvn clean package`
-3. выбрать режим запуска:
-   - свои реализации: запустить основной класс приложения из модуля `custom`
-   - через kafka connect api: положить jar в `connector-plugins` и запустить `kafka-connect`
-
-
+3. pick a run mode:
+   - custom builds: run the app's main class from the `custom` module
+   - with the kafka connect api: put the jar into `connector-plugins` and start `kafka-connect`
